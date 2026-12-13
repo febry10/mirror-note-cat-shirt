@@ -23,6 +23,8 @@ def main():
         raise SystemExit(f"note is {len(text)} chars, must be 1-{MAX_CHARS}")
     if not text.strip():
         raise SystemExit("note is only whitespace")
+    if "\n" in text or "\r" in text:
+        raise SystemExit("note must be a single line (no line breaks)")
 
     destinations = ["/output"]
     env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
